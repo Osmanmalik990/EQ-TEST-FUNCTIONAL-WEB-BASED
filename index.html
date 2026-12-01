@@ -1,0 +1,1083 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQ Test - Emotional Intelligence</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4ff;
+    color: #20213b;
+    min-height: 100vh;
+}
+
+header {
+    background: #29245c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a99aff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 25px;
+    background: linear-gradient(135deg, #393079, #7564d9);
+    color: white;
+    border-radius: 22px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    line-height: 1.8;
+    font-size: 17px;
+    max-width: 650px;
+    margin: auto;
+}
+
+button {
+    background: #7564d9;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5141b0;
+    transform: translateY(-2px);
+}
+
+.hero button {
+    background: white;
+    color: #393079;
+    font-weight: bold;
+}
+
+.hero button:hover {
+    background: #e9e5ff;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 18px #0000000b;
+}
+
+.info-card h3 {
+    color: #5141b0;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 8px 30px #00000010;
+}
+
+.card h2 {
+    color: #393079;
+    margin-bottom: 15px;
+}
+
+.progress-area {
+    margin: 20px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #e5e2f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #7564d9;
+    transition: 0.3s;
+}
+
+.category {
+    display: inline-block;
+    background: #eeeaff;
+    color: #5141b0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    margin: 15px 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#questionText {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 15px 0 25px;
+}
+
+.option {
+    display: block;
+    padding: 16px;
+    border: 2px solid #e5e2f7;
+    border-radius: 10px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    border-color: #7564d9;
+    background: #f7f5ff;
+}
+
+.option.selected {
+    border-color: #7564d9;
+    background: #eeeaff;
+    color: #393079;
+    font-weight: bold;
+}
+
+.quiz-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.score-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 12px solid #7564d9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+    background: #f4f1ff;
+}
+
+.score-circle strong {
+    font-size: 45px;
+    color: #393079;
+}
+
+.score-circle span {
+    color: #666;
+}
+
+.result-section {
+    background: #f7f6ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+
+.result-section h3 {
+    margin-bottom: 12px;
+    color: #393079;
+}
+
+.result-section p {
+    line-height: 1.7;
+}
+
+.category-score {
+    margin: 15px 0;
+}
+
+.category-score label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.category-score .progress-bar {
+    height: 12px;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    margin-top: 30px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    #questionText {
+        font-size: 19px;
+    }
+
+    .quiz-buttons button {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mind<span>EQ</span></div>
+    <nav>
+        <a href="#" onclick="showHome()">Home</a>
+        <a href="#" onclick="startTest()">Take Test</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<!-- HOMEPAGE -->
+<section id="homePage" class="page active">
+
+    <div class="hero">
+        <h1>Discover Your Emotional Intelligence</h1>
+
+        <p>
+            Understand your emotions, improve your relationships,
+            develop empathy and learn how to manage your feelings.
+            Start your emotional intelligence journey today!
+        </p>
+
+        <button onclick="startTest()">Start Test →</button>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>🧠 Self-Awareness</h3>
+            <p>Understand your feelings, emotions and personal reactions.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>❤️ Empathy</h3>
+            <p>Understand other people's feelings and perspectives.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🌟 Emotional Control</h3>
+            <p>Learn to manage your emotions and respond thoughtfully.</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px">
+        <h2>What is Emotional Intelligence?</h2>
+        <p style="line-height:1.8;margin-top:15px">
+            Emotional Intelligence (EQ) is the ability to recognize,
+            understand and manage your own emotions while understanding
+            the emotions of other people.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- QUIZ PAGE -->
+<section id="quizPage" class="page">
+
+    <div class="card">
+
+        <h2>Emotional Intelligence Test</h2>
+        <p>Choose the answer that best describes how you usually behave.</p>
+
+        <div class="progress-area">
+            <div class="progress-info">
+                <span id="questionNumber">Question 1 of 15</span>
+                <span id="progressPercent">7%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <span id="categoryName" class="category"></span>
+
+        <h3 id="questionText"></h3>
+
+        <div id="optionsContainer"></div>
+
+        <div class="quiz-buttons">
+            <button id="previousBtn" onclick="previousQuestion()">← Previous</button>
+            <button id="nextBtn" onclick="nextQuestion()">Next →</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESULTS PAGE -->
+<section id="resultsPage" class="page">
+
+    <div class="card">
+
+        <div class="result-header">
+            <h2>Your EQ Test Results</h2>
+            <p>Here is a summary of your answers.</p>
+
+            <div class="score-circle">
+                <strong id="scoreValue">0</strong>
+                <span>Out of 100</span>
+            </div>
+
+            <h2 id="resultTitle"></h2>
+            <p id="resultDescription"></p>
+        </div>
+
+        <div class="result-section">
+            <h3>📊 Category Scores</h3>
+
+            <div id="categoryResults"></div>
+        </div>
+
+        <div class="result-section">
+            <h3>💪 Your Emotional Strengths</h3>
+            <p id="strengths"></p>
+        </div>
+
+        <div class="result-section">
+            <h3>🎯 Areas for Improvement</h3>
+            <p id="improvements"></p>
+        </div>
+
+        <div class="result-section">
+            <h3>🌟 Personal Feedback</h3>
+            <p id="personalFeedback"></p>
+        </div>
+
+        <p style="font-size:13px;color:#777;margin-top:20px">
+            Note: This is an educational self-assessment, not a clinical
+            or scientifically validated psychological diagnosis.
+        </p>
+
+        <div class="result-buttons">
+            <button onclick="retakeTest()">↻ Retake Test</button>
+            <button onclick="shareResults()">Share Results</button>
+            <button onclick="showHome()">Home</button>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    © 2026 MindEQ | Emotional Intelligence Test Platform
+</footer>
+
+
+<script>
+
+// ALL QUIZ QUESTIONS
+
+const questions = [
+
+{
+category: "Self-Awareness",
+question: "How well can you recognize your emotions?",
+options: [
+"Very easily",
+"Usually",
+"Sometimes",
+"Rarely"
+]
+},
+
+{
+category: "Self-Awareness",
+question: "When you feel upset, do you understand why?",
+options: [
+"Always",
+"Most of the time",
+"Sometimes",
+"Almost never"
+]
+},
+
+{
+category: "Self-Awareness",
+question: "Can you recognize your personal strengths and weaknesses?",
+options: [
+"Very clearly",
+"Mostly",
+"Somewhat",
+"Not really"
+]
+},
+
+{
+category: "Self-Awareness",
+question: "Do you think about your actions and learn from mistakes?",
+options: [
+"Always",
+"Often",
+"Sometimes",
+"Rarely"
+]
+},
+
+{
+category: "Self-Awareness",
+question: "Can you recognize when your emotions affect your decisions?",
+options: [
+"Very easily",
+"Usually",
+"Sometimes",
+"Rarely"
+]
+},
+
+{
+category: "Empathy",
+question: "When a friend feels sad, how do you respond?",
+options: [
+"I listen and try to understand",
+"I offer some support",
+"I am not sure what to say",
+"I usually ignore it"
+]
+},
+
+{
+category: "Empathy",
+question: "Do you try to understand another person's point of view?",
+options: [
+"Always",
+"Often",
+"Sometimes",
+"Rarely"
+]
+},
+
+{
+category: "Empathy",
+question: "How do you react when someone disagrees with you?",
+options: [
+"I listen respectfully",
+"I try to understand",
+"I sometimes become defensive",
+"I refuse to listen"
+]
+},
+
+{
+category: "Empathy",
+question: "Can you notice when someone is feeling uncomfortable?",
+options: [
+"Very easily",
+"Usually",
+"Sometimes",
+"Rarely"
+]
+},
+
+{
+category: "Empathy",
+question: "How do you respond when someone makes a mistake?",
+options: [
+"I show understanding",
+"I try to help",
+"I sometimes criticize",
+"I make fun of them"
+]
+},
+
+{
+category: "Emotional Regulation",
+question: "How do you react when you become angry?",
+options: [
+"I stay calm and think",
+"I try to calm down",
+"I sometimes react quickly",
+"I lose control of my reaction"
+]
+},
+
+{
+category: "Emotional Regulation",
+question: "How do you handle stressful situations?",
+options: [
+"I stay calm and plan",
+"I try different solutions",
+"I sometimes feel overwhelmed",
+"I struggle to manage stress"
+]
+},
+
+{
+category: "Emotional Regulation",
+question: "When someone criticizes you, what do you do?",
+options: [
+"I listen and consider it",
+"I think about it later",
+"I sometimes get upset",
+"I react angrily"
+]
+},
+
+{
+category: "Emotional Regulation",
+question: "Can you stay patient when things do not go as planned?",
+options: [
+"Very easily",
+"Usually",
+"Sometimes",
+"Rarely"
+]
+},
+
+{
+category: "Emotional Regulation",
+question: "When you face a difficult situation, how do you respond?",
+options: [
+"I think before acting",
+"I try to stay positive",
+"I sometimes react emotionally",
+"I act without thinking"
+]
+}
+
+];
+
+
+// APPLICATION VARIABLES
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+
+
+// SHOW PAGE
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+function showHome() {
+    showPage("homePage");
+}
+
+
+// START TEST
+
+function startTest() {
+
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+
+    sessionStorage.removeItem("eqAnswers");
+
+    showPage("quizPage");
+
+    displayQuestion();
+}
+
+
+// DISPLAY QUESTIONS DYNAMICALLY
+
+function displayQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    const percentage = Math.round(
+        ((currentQuestion + 1) / questions.length) * 100
+    );
+
+    document.getElementById("progressPercent").textContent =
+        percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("categoryName").textContent =
+        q.category;
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    const container = document.getElementById("optionsContainer");
+
+    container.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const div = document.createElement("div");
+
+        div.className = "option";
+
+        div.textContent = option;
+
+        if (answers[currentQuestion] === index) {
+            div.classList.add("selected");
+        }
+
+        div.onclick = function() {
+
+            answers[currentQuestion] = index;
+
+            saveAnswers();
+
+            displayQuestion();
+        };
+
+        container.appendChild(div);
+
+    });
+
+    document.getElementById("previousBtn").disabled =
+        currentQuestion === 0;
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.textContent =
+        currentQuestion === questions.length - 1
+        ? "Submit Test ✓"
+        : "Next →";
+
+}
+
+
+// SAVE ANSWERS TEMPORARILY
+
+function saveAnswers() {
+
+    sessionStorage.setItem(
+        "eqAnswers",
+        JSON.stringify(answers)
+    );
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    if (answers[currentQuestion] === null) {
+        alert("Please select an answer first!");
+        return;
+    }
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        displayQuestion();
+
+    } else {
+
+        calculateResults();
+
+    }
+
+}
+
+
+// PREVIOUS QUESTION
+
+function previousQuestion() {
+
+    if (currentQuestion > 0) {
+
+        currentQuestion--;
+
+        displayQuestion();
+
+    }
+
+}
+
+
+// CALCULATE RESULTS
+
+function calculateResults() {
+
+    if (answers.some(answer => answer === null)) {
+        alert("Please answer all questions!");
+        return;
+    }
+
+    let totalScore = 0;
+
+    let categoryScores = {
+        "Self-Awareness": { score: 0, count: 0 },
+        "Empathy": { score: 0, count: 0 },
+        "Emotional Regulation": { score: 0, count: 0 }
+    };
+
+    questions.forEach((question, index) => {
+
+        // First option = 4 points
+        // Second option = 3 points
+        // Third option = 2 points
+        // Fourth option = 1 point
+
+        const points = 4 - answers[index];
+
+        totalScore += points;
+
+        categoryScores[question.category].score += points;
+
+        categoryScores[question.category].count++;
+
+    });
+
+
+    // CONVERT TO PERCENTAGE
+
+    const finalScore = Math.round(
+        (totalScore / (questions.length * 4)) * 100
+    );
+
+
+    // CATEGORY PERCENTAGES
+
+    let percentages = {};
+
+    for (let category in categoryScores) {
+
+        percentages[category] = Math.round(
+            (categoryScores[category].score /
+            (categoryScores[category].count * 4)) * 100
+        );
+
+    }
+
+
+    showResults(finalScore, percentages);
+
+}
+
+
+// DISPLAY RESULTS
+
+function showResults(score, categories) {
+
+    showPage("resultsPage");
+
+    document.getElementById("scoreValue").textContent = score;
+
+    let title = "";
+    let description = "";
+
+    if (score >= 85) {
+
+        title = "Excellent EQ Awareness! 🌟";
+
+        description =
+        "Your answers suggest strong emotional intelligence skills. Continue developing them through practice.";
+
+    } else if (score >= 70) {
+
+        title = "Good EQ Awareness! 👏";
+
+        description =
+        "You show positive emotional intelligence habits. Keep improving your communication and emotional awareness.";
+
+    } else if (score >= 50) {
+
+        title = "Developing EQ Skills! 💡";
+
+        description =
+        "You have some helpful emotional intelligence habits. Regular reflection and practice can help you grow.";
+
+    } else {
+
+        title = "Your Learning Journey Starts Here! 🌱";
+
+        description =
+        "There are opportunities to develop your emotional intelligence. Start with small steps and keep learning.";
+
+    }
+
+    document.getElementById("resultTitle").textContent = title;
+
+    document.getElementById("resultDescription").textContent =
+        description;
+
+
+    // CATEGORY RESULTS
+
+    const categoryContainer =
+        document.getElementById("categoryResults");
+
+    categoryContainer.innerHTML = "";
+
+    for (let category in categories) {
+
+        const percentage = categories[category];
+
+        const div = document.createElement("div");
+
+        div.className = "category-score";
+
+        const label = document.createElement("label");
+
+        label.textContent = category + ": " + percentage + "%";
+
+        const bar = document.createElement("div");
+
+        bar.className = "progress-bar";
+
+        const fill = document.createElement("div");
+
+        fill.className = "progress-fill";
+
+        fill.style.width = percentage + "%";
+
+        bar.appendChild(fill);
+
+        div.appendChild(label);
+
+        div.appendChild(bar);
+
+        categoryContainer.appendChild(div);
+
+    }
+
+
+    // STRENGTHS
+
+    const sorted = Object.entries(categories)
+        .sort((a, b) => b[1] - a[1]);
+
+    const strongest = sorted[0];
+
+    const weakest = sorted[sorted.length - 1];
+
+    document.getElementById("strengths").textContent =
+
+        strongest[0] + " is your strongest area in this assessment, with a score of " +
+        strongest[1] + "%. Continue practicing this skill.";
+
+
+    // IMPROVEMENT AREAS
+
+    document.getElementById("improvements").textContent =
+
+        weakest[0] + " may be an area to focus on. Your score is " +
+        weakest[1] + "%. Try practicing this skill in everyday situations.";
+
+
+    // PERSONAL FEEDBACK
+
+    let feedback = "";
+
+    if (score >= 85) {
+
+        feedback =
+        "Keep listening to others, recognizing your feelings and making thoughtful decisions. Your answers show many positive habits.";
+
+    } else if (score >= 70) {
+
+        feedback =
+        "You are building useful emotional intelligence skills. Continue practicing patience, empathy and self-reflection.";
+
+    } else if (score >= 50) {
+
+        feedback =
+        "Try writing down your feelings, listening carefully to others and taking a moment before responding to difficult situations.";
+
+    } else {
+
+        feedback =
+        "Start with simple activities: identify your feelings, listen to different opinions and practice calm communication. Progress takes time.";
+
+    }
+
+    document.getElementById("personalFeedback").textContent =
+        feedback;
+
+
+    // SAVE RESULTS TEMPORARILY
+
+    sessionStorage.setItem("eqScore", score);
+
+    sessionStorage.setItem(
+        "eqCategories",
+        JSON.stringify(categories)
+    );
+
+}
+
+
+// RETAKE TEST
+
+function retakeTest() {
+
+    startTest();
+
+}
+
+
+// SHARE RESULTS
+
+async function shareResults() {
+
+    const score =
+        document.getElementById("scoreValue").textContent;
+
+    const title =
+        document.getElementById("resultTitle").textContent;
+
+    const shareText =
+        "I completed the MindEQ Emotional Intelligence Test!\n\n" +
+        "My EQ score: " + score + "/100\n" +
+        "Result: " + title + "\n\n" +
+        "Take the test and discover your emotional intelligence!";
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share({
+                title: "My EQ Test Results",
+                text: shareText
+            });
+
+        } else if (navigator.clipboard &&
+                   window.isSecureContext) {
+
+            await navigator.clipboard.writeText(shareText);
+
+            alert("Your results have been copied!");
+
+        } else {
+
+            prompt("Copy your results:", shareText);
+
+        }
+
+    } catch(error) {
+
+        console.log("Sharing cancelled or unavailable.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
